@@ -1,0 +1,10 @@
+[Unit]
+Description=Directory file watcher
+
+[Service]
+PIDFile=/run/filewatcher.pid
+ExecStart=/usr/lib/systemd/scripts/filewatcher_starter.sh
+
+[Install]
+Alias=filewatcher.service
+WantedBy=multi-user.target
