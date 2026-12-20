@@ -21,7 +21,7 @@ if [ ! -d "/home/${APP_USER}/apps" ]; then
   sudo mkdir "/home/${APP_USER}/apps"
 fi
 
-# create ssh foldercd
+# create ssh folder
 if [ ! -d "/home/${APP_USER}/.ssh" ]; then
   sudo mkdir "/home/${APP_USER}/.ssh"
 fi
