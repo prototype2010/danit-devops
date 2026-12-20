@@ -51,7 +51,7 @@ sudo chown -R "${APP_USER}:${APP_USER}" "/home/${APP_USER}/apps"
 sudo chmod 600 "/home/${APP_USER}/.ssh/id_rsa"
 
 
-APP_PATH="/home/${APP_USER}/apps/${TARGET_DIR}"
+APP_PATH="/home/${APP_USER}/apps/${PROJECT_DIR}"
 
 # clone or update app
 if [ ! -d "${APP_PATH}/.git" ]; then

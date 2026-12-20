@@ -22,7 +22,7 @@ Vagrant.configure("2") do |config|
             "GIT_URL" => "git@gitlab.com:dan-it/groups/devops_soft.git",
             "PUBLIC_SSH_KEY" => $PUBLIC_SSH_KEY,
             "PRIVATE_SSH_KEY" => $PRIVATE_SSH_KEY,
-            "TARGET_DIR" => "pet_clinic",
+            "PROJECT_DIR" => "pet_clinic",
         }
     end
 
