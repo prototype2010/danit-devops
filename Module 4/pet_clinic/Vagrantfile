@@ -4,25 +4,39 @@
 # mysql -h 192.168.56.55 -P 3306 -u db_test_user -p db_name
 $APP_VM_IP = "192.168.56.56"
 $DB_VM_IP = "192.168.56.55"
+# path to your key, it should also be added to gitlab keys
+$PUBLIC_SSH_KEY = File.read("/home/asus/.ssh/id_rsa.pub")
+$PRIVATE_SSH_KEY = File.read("/home/asus/.ssh/id_rsa")
 
 Vagrant.configure("2") do |config|
 
-  config.vm.define 'APP_VM' do |web|
-     web.vm.network "private_network", ip: $APP_VM_IP
-     web.vm.box = "ubuntu/jammy64"
-  end
+    config.vm.define 'APP_VM' do |web|
+        web.vm.network "private_network", ip: $APP_VM_IP
+        web.vm.box = "ubuntu/jammy64"
+        web.vm.provision "App init",
+        type: "shell",
+        path: './app_vm_init_script.sh',
+        env: {
+            "APP_USER" => ENV.fetch("APP_USER",'user'),
+            "APP_USER_PASS" => ENV.fetch("APP_USER_PASS",'pass'),
+            "GIT_URL" => "git@gitlab.com:dan-it/groups/devops_soft.git",
+            "PUBLIC_SSH_KEY" => $PUBLIC_SSH_KEY,
+            "PRIVATE_SSH_KEY" => $PRIVATE_SSH_KEY,
+            "TARGET_DIR" => "pet_clinic",
+        }
+    end
 
-  config.vm.define 'DB_VM' do |db|
-     db.vm.network "private_network", ip: $DB_VM_IP
-     db.vm.box = "ubuntu/jammy64"
-     db.vm.provision "Database init",
-      type: "shell",
-      path: './db_vm_init_script.sh',
-      env: {
-        "DB_USER" => ENV.fetch("DB_USER",'db_test_user'),
-        "DB_PASS" => ENV.fetch("DB_PASS",'db_pass'),
-        "DB_NAME" => ENV.fetch("DB_NAME",'db_name'),
-        "DB_IP" => ENV.fetch("DB_IP", $DB_VM_IP),
-      }
-  end
+#     config.vm.define 'DB_VM' do |db|
+#         db.vm.network "private_network", ip: $DB_VM_IP
+#         db.vm.box = "ubuntu/jammy64"
+#         db.vm.provision "Database init",
+#         type: "shell",
+#         path: './db_vm_init_script.sh',
+#         env: {
+#             "DB_USER" => ENV.fetch("DB_USER",'db_test_user'),
+#             "DB_PASS" => ENV.fetch("DB_PASS",'db_pass'),
+#             "DB_NAME" => ENV.fetch("DB_NAME",'db_name'),
+#             "DB_IP" => ENV.fetch("DB_IP", $DB_VM_IP),
+#         }
+#     end
 end
