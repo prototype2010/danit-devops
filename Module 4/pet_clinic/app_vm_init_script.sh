@@ -61,3 +61,24 @@ else
   sudo runuser -u  "${APP_USER}" -- bash -c  "git -C ${APP_PATH} pull --ff-only"
 fi
 
+# go to app directory
+cd "${APP_PATH}/forStep1/PetClinic"
+#
+
+which java
+if [ $? == 1 ]; then
+  sudo apt update && sudo sudo apt install -y default-jdk
+fi
+
+sudo chmod 744 mvnw
+# download all dependencies
+sudo runuser -u "${APP_USER}" -- bash -c "./mvnw dependency:go-offline"
+ #oom here
+sudo runuser -u "${APP_USER}" -- bash -c "./mvnw test"
+
+
+
+
+
+
+

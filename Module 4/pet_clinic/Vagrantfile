@@ -9,8 +9,12 @@ $PUBLIC_SSH_KEY = File.read("/home/asus/.ssh/id_rsa.pub")
 $PRIVATE_SSH_KEY = File.read("/home/asus/.ssh/id_rsa")
 
 Vagrant.configure("2") do |config|
-
     config.vm.define 'APP_VM' do |web|
+        web.vm.provider "virtualbox" do |vb|
+            vb.memory = "2048"
+            vb.cpus = 2
+        end
+
         web.vm.network "private_network", ip: $APP_VM_IP
         web.vm.box = "ubuntu/jammy64"
         web.vm.provision "App init",
