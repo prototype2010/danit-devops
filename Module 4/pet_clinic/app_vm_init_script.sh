@@ -73,9 +73,10 @@ fi
 sudo chmod 744 mvnw
 # download all dependencies
 sudo runuser -u "${APP_USER}" -- bash -c "./mvnw dependency:go-offline"
- #oom here
+# tests
 sudo runuser -u "${APP_USER}" -- bash -c "./mvnw test"
-
+# build jar
+sudo runuser -u "${APP_USER}" -- bash -c "./mvnw package"
 
 
 
