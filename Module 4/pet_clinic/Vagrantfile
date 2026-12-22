@@ -1,7 +1,6 @@
 # -*- mode: ruby -*-
 # vi: set ft=ruby :
 
-# mysql -h 192.168.56.55 -P 3306 -u db_test_user -p db_name
 $APP_VM_IP = "192.168.56.56"
 $DB_VM_IP = "192.168.56.55"
 # path to your key, it should also be added to gitlab keys
