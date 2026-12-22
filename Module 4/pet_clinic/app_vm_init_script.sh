@@ -78,6 +78,15 @@ sudo runuser -u "${APP_USER}" -- bash -c "./mvnw test"
 # build jar
 sudo runuser -u "${APP_USER}" -- bash -c "./mvnw package"
 
+# define env variables
+export DB_HOST=$DB_VM_IP
+export DB_NAME=$DB_NAME
+export DB_USER=$DB_USER
+export DB_PASS=$DB_PASS
+export DB_PORT=$DB_PORT
+
+# launch app
+java -jar target/*.jar
 
 
 

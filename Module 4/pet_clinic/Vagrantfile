@@ -8,7 +8,26 @@ $DB_VM_IP = "192.168.56.55"
 $PUBLIC_SSH_KEY = File.read("/home/asus/.ssh/id_rsa.pub")
 $PRIVATE_SSH_KEY = File.read("/home/asus/.ssh/id_rsa")
 
+$DB_USER = 'db_test_user'
+$DB_PASS = 'db_pass'
+$DB_NAME = 'db_name'
+$DB_PORT = 3306
+
 Vagrant.configure("2") do |config|
+    config.vm.define 'DB_VM' do |db|
+        db.vm.network "private_network", ip: $DB_VM_IP
+        db.vm.box = "ubuntu/jammy64"
+        db.vm.provision "Database init",
+        type: "shell",
+        path: './db_vm_init_script.sh',
+        env: {
+            "DB_USER" => $DB_USER,
+            "DB_PASS" => $DB_PASS,
+            "DB_NAME" => $DB_NAME,
+            "DB_IP" => $DB_VM_IP,
+        }
+    end
+
     config.vm.define 'APP_VM' do |web|
         web.vm.provider "virtualbox" do |vb|
             vb.memory = "2048"
@@ -27,20 +46,11 @@ Vagrant.configure("2") do |config|
             "PUBLIC_SSH_KEY" => $PUBLIC_SSH_KEY,
             "PRIVATE_SSH_KEY" => $PRIVATE_SSH_KEY,
             "PROJECT_DIR" => "pet_clinic",
-        }
-    end
-
-    config.vm.define 'DB_VM' do |db|
-        db.vm.network "private_network", ip: $DB_VM_IP
-        db.vm.box = "ubuntu/jammy64"
-        db.vm.provision "Database init",
-        type: "shell",
-        path: './db_vm_init_script.sh',
-        env: {
-            "DB_USER" => ENV.fetch("DB_USER",'db_test_user'),
-            "DB_PASS" => ENV.fetch("DB_PASS",'db_pass'),
-            "DB_NAME" => ENV.fetch("DB_NAME",'db_name'),
-            "DB_IP" => ENV.fetch("DB_IP", $DB_VM_IP),
+            "DB_USER" => $DB_USER,
+            "DB_PASS" => $DB_PASS,
+            "DB_NAME" => $DB_NAME,
+            "DB_IP" => $DB_VM_IP,
+            "DB_PORT" => $DB_PORT,
         }
     end
 end
