@@ -1,0 +1,153 @@
+1. Get all students
+GET http://127.0.0.1:5000/students
+Status: 200
+[]
+------------------------------------------------------------
+2.1. Create student #1
+POST http://127.0.0.1:5000/students
+Body: {"first_name": "John", "last_name": "Smith", "age": 20}
+Status: 201
+{
+  "age": 20,
+  "first_name": "John",
+  "id": 1,
+  "last_name": "Smith"
+}
+------------------------------------------------------------
+2.2. Create student #2
+POST http://127.0.0.1:5000/students
+Body: {"first_name": "Emily", "last_name": "Johnson", "age": 22}
+Status: 201
+{
+  "age": 22,
+  "first_name": "Emily",
+  "id": 2,
+  "last_name": "Johnson"
+}
+------------------------------------------------------------
+2.3. Create student #3
+POST http://127.0.0.1:5000/students
+Body: {"first_name": "Michael", "last_name": "Brown", "age": 25}
+Status: 201
+{
+  "age": 25,
+  "first_name": "Michael",
+  "id": 3,
+  "last_name": "Brown"
+}
+------------------------------------------------------------
+3. Get information about all students
+GET http://127.0.0.1:5000/students
+Status: 200
+[
+  {
+    "age": 20,
+    "first_name": "John",
+    "id": 1,
+    "last_name": "Smith"
+  },
+  {
+    "age": 22,
+    "first_name": "Emily",
+    "id": 2,
+    "last_name": "Johnson"
+  },
+  {
+    "age": 25,
+    "first_name": "Michael",
+    "id": 3,
+    "last_name": "Brown"
+  }
+]
+------------------------------------------------------------
+4. Update the age of the second student
+PATCH http://127.0.0.1:5000/students/2
+Body: {"age": 23}
+Status: 200
+{
+  "age": 23,
+  "first_name": "Emily",
+  "id": 2,
+  "last_name": "Johnson"
+}
+------------------------------------------------------------
+5. Get information about the second student
+GET http://127.0.0.1:5000/students/2
+Status: 200
+{
+  "age": 23,
+  "first_name": "Emily",
+  "id": 2,
+  "last_name": "Johnson"
+}
+------------------------------------------------------------
+6. Update first name, last name and age of the third student
+PUT http://127.0.0.1:5000/students/3
+Body: {"first_name": "Sarah", "last_name": "Davis", "age": 21}
+Status: 200
+{
+  "age": 21,
+  "first_name": "Sarah",
+  "id": 3,
+  "last_name": "Davis"
+}
+------------------------------------------------------------
+7. Get information about the third student
+GET http://127.0.0.1:5000/students/3
+Status: 200
+{
+  "age": 21,
+  "first_name": "Sarah",
+  "id": 3,
+  "last_name": "Davis"
+}
+------------------------------------------------------------
+8. Get all students
+GET http://127.0.0.1:5000/students
+Status: 200
+[
+  {
+    "age": 20,
+    "first_name": "John",
+    "id": 1,
+    "last_name": "Smith"
+  },
+  {
+    "age": 23,
+    "first_name": "Emily",
+    "id": 2,
+    "last_name": "Johnson"
+  },
+  {
+    "age": 21,
+    "first_name": "Sarah",
+    "id": 3,
+    "last_name": "Davis"
+  }
+]
+------------------------------------------------------------
+9. Delete the first student
+DELETE http://127.0.0.1:5000/students/1
+Status: 200
+{
+  "message": "Student with id 1 deleted successfully"
+}
+------------------------------------------------------------
+10. Get all students
+GET http://127.0.0.1:5000/students
+Status: 200
+[
+  {
+    "age": 23,
+    "first_name": "Emily",
+    "id": 2,
+    "last_name": "Johnson"
+  },
+  {
+    "age": 21,
+    "first_name": "Sarah",
+    "id": 3,
+    "last_name": "Davis"
+  }
+]
+------------------------------------------------------------
